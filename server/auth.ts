@@ -100,7 +100,9 @@ const BASE_HEADERS: Record<string, string> = {
   'Cache-Control': 'no-store',
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
-  'Referrer-Policy': 'no-referrer',
+  // « same-origin » et non « no-referrer » : avec no-referrer, Chrome envoie « Origin: null »
+  // à la soumission du formulaire, ce que la vérification d'origine refuserait.
+  'Referrer-Policy': 'same-origin',
 };
 
 const HTML_CSP =

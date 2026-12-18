@@ -62,6 +62,8 @@ describe('handleRequest', () => {
     expect(res?.status).toBe(200);
     expect(res?.headers.get('x-robots-tag')).toContain('noindex');
     expect(res?.headers.get('cache-control')).toBe('no-store');
+    // Sinon le navigateur envoie « Origin: null » et la connexion serait refusée.
+    expect(res?.headers.get('referrer-policy')).toBe('same-origin');
     expect(await res?.text()).toContain('name="password"');
   });
 
@@ -75,6 +77,8 @@ describe('handleRequest', () => {
   it('refuse une connexion venant d’une autre origine', async () => {
     const res = await handleRequest(login(env.password, '/', 'https://evil.example'), env, opts);
     expect(res?.status).toBe(403);
+    const opaque = await handleRequest(login(env.password, '/', 'null'), env, opts);
+    expect(opaque?.status).toBe(403);
   });
 
   it('ouvre une session avec le bon mot de passe', async () => {
