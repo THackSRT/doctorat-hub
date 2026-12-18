@@ -1,0 +1,84 @@
+/* Styles propres au module « Plan de thèse » (préfixe pt-). */
+
+/* Frise */
+.pt-timeline-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pt-timeline { display: block; width: 100%; min-width: 620px; height: auto; }
+.pt-scroll-hint { display: none; font-size: .78rem; color: var(--ink-2); margin: 0 0 6px; }
+@media (max-width: 720px) {
+  .pt-timeline { min-width: 780px; }
+  .pt-scroll-hint { display: block; }
+}
+.pt-timeline text { font-family: var(--font); }
+.pt-timeline .code { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.pt-timeline .name { fill: var(--ink); font-size: 12px; }
+.pt-timeline .tick { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.pt-timeline .tick-strong { fill: var(--ink-2); font-size: 11px; font-weight: 600; }
+.pt-timeline .grid { stroke: var(--grid); stroke-width: 1; }
+.pt-timeline .track { fill: var(--track); }
+.pt-timeline .fill { fill: var(--series); }
+.pt-timeline .today { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pt-timeline .today-label { fill: var(--ink); font-size: 11px; font-weight: 600; }
+.pt-timeline .row-hit { fill: transparent; }
+.pt-timeline .row:hover .row-hit, .pt-timeline .row:focus .row-hit { fill: var(--wash); }
+.pt-timeline .row { cursor: default; outline: none; }
+.pt-timeline .status { font-size: 11px; font-weight: 600; }
+.pt-timeline .status.late { fill: var(--crit-text); }
+.pt-timeline .status.done { fill: var(--good-text); }
+
+.pt-tooltip {
+  position: fixed; z-index: 80; pointer-events: none;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+  padding: 8px 10px; font-size: .82rem; max-width: 280px;
+}
+.pt-tooltip strong { display: block; margin-bottom: 2px; }
+
+/* Listes de tâches */
+.pt-task { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; }
+.pt-task input[type="checkbox"] { margin-top: 2px; flex: 0 0 auto; }
+.pt-task__body { flex: 1; min-width: 0; }
+.pt-task__text { overflow-wrap: anywhere; }
+.pt-task.is-done .pt-task__text { color: var(--ink-2); text-decoration: line-through; }
+.pt-task__meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; font-size: .8rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.pt-task__tip { font-size: .8rem; color: var(--ink-2); margin-top: 4px; display: flex; gap: 6px; align-items: flex-start; }
+.pt-task__tip svg { flex: 0 0 auto; margin-top: 2px; }
+.pt-task__note { width: 100%; margin-top: 6px; min-height: 38px; resize: vertical; font-size: .85rem; }
+.pt-link { border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; font-size: .8rem; }
+.pt-link--danger { color: var(--crit-text); }
+.pt-code { display: inline-block; min-width: 2.4em; font-size: .72rem; font-weight: 700; color: var(--ink-2); }
+
+/* Livrables (accordéon) */
+.pt-deliv { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.pt-deliv + .pt-deliv { margin-top: 12px; }
+.pt-deliv > summary {
+  list-style: none; cursor: pointer; padding: 14px 16px;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center;
+}
+.pt-deliv > summary::-webkit-details-marker { display: none; }
+.pt-deliv__title { font-weight: 600; }
+.pt-deliv__meta { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .82rem; color: var(--ink-2); }
+.pt-deliv__bar { grid-column: 1 / -1; }
+.pt-deliv__chevron { transition: transform .2s; color: var(--ink-2); }
+.pt-deliv[open] .pt-deliv__chevron { transform: rotate(180deg); }
+.pt-deliv__body { padding: 0 16px 14px; }
+.pt-deliv__summary { color: var(--ink-2); font-size: .88rem; margin: 0 0 6px; }
+.pt-deliv .list > li { border-top: 1px solid var(--grid); }
+
+.pt-addform { display: grid; grid-template-columns: 1fr 160px auto; gap: 8px; margin-top: 12px; }
+@media (max-width: 560px) {
+  .pt-addform { grid-template-columns: 1fr auto; }
+  .pt-addform input[type="text"] { grid-column: 1 / -1; }
+}
+
+/* Suivi mensuel */
+.pt-mtable { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.pt-mtable th, .pt-mtable td { padding: 8px 6px; border-top: 1px solid var(--grid); text-align: left; }
+.pt-mtable th { color: var(--ink-2); font-weight: 600; font-size: .78rem; border-top: 0; }
+.pt-mtable .c { text-align: center; }
+.pt-mtable tr.is-current td { background: var(--wash); }
+.pt-mtable .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pt-ref ul { margin: 0; padding-left: 18px; }
+.pt-ref li + li { margin-top: 6px; }
+
+.pt-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }

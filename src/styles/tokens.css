@@ -1,0 +1,75 @@
+/* Design tokens — un seul endroit pour les couleurs, clair et sombre.
+   Le thème suit le système ; data-theme="light" | "dark" sur <html> le force. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --surface-2: #f3f3f3;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #2370cd;
+  --accent-ink: #ffffff;
+  --wash: rgba(35, 112, 205, 0.08);
+  /* Données (une seule teinte : piste claire, remplissage plein) */
+  --series: #257de0;
+  --track: #b6d5f8;
+  /* Statuts — toujours accompagnés d'une icône et d'un libellé */
+  --good: #0aac23;
+  --good-text: #006c10;
+  --warn: #fbb315;
+  --crit: #dc3c3d;
+  --crit-text: #b42324;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --header-h: 56px;
+  --bottomnav-h: 64px;
+  --content-max: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #222222;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.10);
+    --accent: #338ced;
+    --accent-ink: #0b0b0b;
+    --wash: rgba(51, 140, 237, 0.14);
+    --series: #338ced;
+    --track: #0f4a96;
+    --good-text: #53c556;
+    --crit-text: #eb6263;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #222222;
+  --ink: #efefef;
+  --ink-2: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.10);
+  --accent: #338ced;
+  --accent-ink: #0b0b0b;
+  --wash: rgba(51, 140, 237, 0.14);
+  --series: #338ced;
+  --track: #0f4a96;
+  --good-text: #53c556;
+  --crit-text: #eb6263;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
