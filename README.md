@@ -91,6 +91,33 @@ Règles :
 
 Le hub vérifie au démarrage que les identifiants sont uniques et que chaque module a une page d'accueil.
 
+## Accès privé et non-indexation
+
+Le site est **privé** : `middleware.ts` (middleware Vercel, logique dans `server/auth.ts`) s'exécute
+avant chaque requête, fichiers statiques compris.
+
+- Sans session valide, les pages redirigent vers `/login` et le reste répond 401.
+- Après connexion, un cookie de session signé (HMAC-SHA256, `HttpOnly`, `Secure`, `SameSite=Lax`)
+  est valable 30 jours. `/logout` (bouton dans les réglages du hub) le supprime.
+- Changer `AUTH_PASSWORD` ou `AUTH_SECRET` déconnecte toutes les sessions.
+- Si les variables manquent, le site reste **fermé** (503), jamais ouvert par défaut.
+- Seuls `robots.txt`, le manifeste et les icônes sont publics (nécessaires aux robots et à l'installation).
+
+Variables d'environnement à définir sur Vercel (Settings → Environment Variables, environnement Production) :
+
+| Variable | Contenu |
+|---|---|
+| `AUTH_PASSWORD` | le mot de passe d'accès |
+| `AUTH_SECRET` | au moins 32 caractères aléatoires, par ex. `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"` |
+
+Non-indexation : `robots.txt` interdit tout, `<meta name="robots" content="noindex">` dans les pages
+et en-tête `X-Robots-Tag: noindex` sur toutes les réponses.
+
+Le service worker charge les pages **réseau d'abord** : le contrôle de session s'applique à chaque
+ouverture en ligne ; l'app en cache ne sert qu'hors ligne, sur un appareil déjà connecté.
+
+En local, `npm run dev` et `npm run preview` ne passent pas par le middleware (pas d'authentification).
+
 ## Déployer sur Vercel
 
 Le dépôt contient `vercel.json` (framework Vite, sortie `dist/`, réécriture SPA, en-têtes du

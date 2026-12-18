@@ -95,6 +95,17 @@ export function HubSettingsPage() {
         )}
       </Card>
 
+      {!import.meta.env.DEV && (
+        <Card title="Session">
+          <p className="muted small" style={{ marginTop: 0 }}>
+            L'accès au hub est protégé par mot de passe. La session dure 30 jours sur cet appareil.
+          </p>
+          <a className="btn btn--ghost" href="/logout">
+            Se déconnecter
+          </a>
+        </Card>
+      )}
+
       <Card title="Applications installées">
         <ul className="list">
           {modules.map((m) => (
