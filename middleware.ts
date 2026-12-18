@@ -7,7 +7,7 @@
  *   AUTH_SECRET    clé de signature des sessions, au moins 32 caractères aléatoires
  */
 import { next } from '@vercel/functions/middleware';
-import { handleRequest, NO_INDEX } from './server/auth';
+import { handleRequest, NO_INDEX } from './server/auth.js';
 
 declare const process: { env: Record<string, string | undefined> };
 

@@ -7,7 +7,7 @@
  * - Sans session valide : les pages redirigent vers /login, les autres requêtes reçoivent 401.
  * - Si les variables ne sont pas configurées, le site reste fermé (503) : jamais ouvert par défaut.
  */
-import { renderLoginPage, renderMessagePage } from './loginPage';
+import { renderLoginPage, renderMessagePage } from './loginPage.js';
 
 export interface AuthEnv {
   password?: string;
